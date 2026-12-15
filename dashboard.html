@@ -127,7 +127,7 @@
   </div>
 
   <div class="foot-spacer"></div>
-  <p class="fs-fine">Responses you submit from this browser appear here. Nothing is sent to a server yet — backend integration pending.</p>
+  <p class="fs-fine">Live responses from the survey. Your own submissions from this browser are marked “You”.</p>
 </div>
 
 <script>
@@ -140,8 +140,16 @@ var MOCK = [];
   try { local = (JSON.parse(localStorage.getItem('opp_feedback') || '[]') || []).map(function (x) {
     return { r: x.r, c: x.c || '', t: x.t, you: true };
   }); } catch (e) {}
-  var allData = local.concat(MOCK).filter(function (x) { return x && x.r >= 1 && x.r <= 5; });
-  allData.sort(function (a, b) { return b.t - a.t; });
+  var yourT = {};
+  local.forEach(function (x) { yourT[x.t] = true; });
+  var allData = [];
+  function ingest(rows) {
+    allData = (rows || []).filter(function (x) { return x && x.r >= 1 && x.r <= 5; }).map(function (x) {
+      return { r: x.r, c: x.c || '', t: x.t || 0, you: !!yourT[x.t] };
+    });
+    allData.sort(function (a, b) { return b.t - a.t; });
+    renderStats(); render();
+  }
 
   function face(r, s) { return FACES[String(r)].replace('width="28" height="28"', 'width="' + s + '" height="' + s + '"'); }
   function ago(t) {
@@ -266,6 +274,10 @@ var MOCK = [];
   document.getElementById('q').addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); shown = 8; render(); });
   more.addEventListener('click', function () { shown += 8; render(); });
   renderStats(); render();
+  fetch('/api/feedback')
+    .then(function (r) { if (!r.ok) throw new Error('bad_status'); return r.json(); })
+    .then(ingest)
+    .catch(function () { ingest(local); });
 })();
 </script>
 </body>
