@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Share your feedback — OnePaymentPlan</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="page opp-page fs-page">
+  <header class="opp-header">
+    <img class="opp-header__logo" src="img/logo.png" alt="OnePaymentPlan">
+    <a class="opp-callpill" href="tel:+18554160360">(855) 416-0360</a>
+  </header>
+
+  <div class="shellwrap">
+    <main id="formScreen" class="opp-card opp-card--underline fs-screen" style="padding: 32px 24px 24px">
+      <h1 class="fs-h1">How helpful was the conversation?</h1>
+      <p class="fs-lead">Be honest — it helps us hold our specialists to a high standard.</p>
+      <div>
+        <div class="fs-scale" role="group" aria-label="Rate your conversation from 1 to 5">
+          <button type="button" class="fs-scale-btn" data-rate="1" aria-pressed="false" aria-label="1 — not helpful"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#ffd9cb"/><ellipse cx="13.5" cy="13.5" rx="1.8" ry="2.6" fill="#b03a1e"/><ellipse cx="22.5" cy="13.5" rx="1.8" ry="2.6" fill="#b03a1e"/><path d="M12.5 25.5c1.6-2.7 3.6-4 5.5-4s3.9 1.3 5.5 4" fill="none" stroke="#b03a1e" stroke-width="2.4" stroke-linecap="round"/><path d="M10.8 10.2l4.2 1.7" fill="none" stroke="#b03a1e" stroke-width="2.2" stroke-linecap="round"/><path d="M25.2 10.2l-4.2 1.7" fill="none" stroke="#b03a1e" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+          <button type="button" class="fs-scale-btn" data-rate="2" aria-pressed="false" aria-label="2"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#ffe7cd"/><ellipse cx="13.5" cy="15" rx="1.8" ry="2.6" fill="#9a5a14"/><ellipse cx="22.5" cy="15" rx="1.8" ry="2.6" fill="#9a5a14"/><path d="M13 24.5c1.5-1.8 3.2-2.7 5-2.7s3.5.9 5 2.7" fill="none" stroke="#9a5a14" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+          <button type="button" class="fs-scale-btn" data-rate="3" aria-pressed="false" aria-label="3"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#e9edf4"/><ellipse cx="13.5" cy="15" rx="1.8" ry="2.6" fill="#4c586e"/><ellipse cx="22.5" cy="15" rx="1.8" ry="2.6" fill="#4c586e"/><line x1="13" y1="23.5" x2="23" y2="23.5" stroke="#4c586e" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+          <button type="button" class="fs-scale-btn" data-rate="4" aria-pressed="false" aria-label="4"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#dcf2e3"/><ellipse cx="13.5" cy="15" rx="1.8" ry="2.6" fill="#1d7a43"/><ellipse cx="22.5" cy="15" rx="1.8" ry="2.6" fill="#1d7a43"/><path d="M13 22c1.5 1.8 3.2 2.7 5 2.7s3.5-.9 5-2.7" fill="none" stroke="#1d7a43" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+          <button type="button" class="fs-scale-btn" data-rate="5" aria-pressed="false" aria-label="5 — very helpful"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#cdeeda"/><ellipse cx="13.5" cy="15" rx="1.8" ry="2.6" fill="#116a34"/><ellipse cx="22.5" cy="15" rx="1.8" ry="2.6" fill="#116a34"/><path d="M11.5 21.5c.9 4.2 3.4 6.5 6.5 6.5s5.6-2.3 6.5-6.5c-4.3 1.2-8.7 1.2-13 0z" fill="#116a34" stroke="none"/></svg></button>
+        </div>
+        <div class="fs-scale-cap" style="margin-top: 8px" aria-hidden="true"><span>Not helpful</span><span>Very helpful</span></div>
+      </div>
+      <textarea id="comment" class="fs-textarea" style="min-height: 128px" placeholder="Share your thoughts (optional)" aria-label="Share your thoughts (optional)"></textarea>
+      <p class="fs-fine" style="text-align: left; margin-top: -8px">Please don’t include personal or financial information.</p>
+      <div id="errBox" class="fs-why hidden"><p class="fs-why__title">Something went wrong</p><p class="fs-why__body">Your answers are safe on this page — please try submitting again.</p></div>
+      <button id="submitBtn" type="button" class="opp-btn opp-btn--primary" disabled><span id="submitLabel">Submit feedback</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></button>
+    </main>
+
+    <main id="doneScreen" class="opp-card opp-card--underline fs-screen hidden" style="padding: 40px 24px 32px; align-items: center; text-align: center; gap: 12px">
+      <div class="fs-hero" aria-hidden="true"><svg width="124" height="86" viewBox="0 0 140 96" fill="none"><ellipse cx="68" cy="56" rx="62" ry="26" fill="url(#tblob)"/><g class="fs-spark"><path d="M42 26l-4.5-6.5" stroke="#06193d" stroke-width="2.5" stroke-linecap="round"/><path d="M35 31l-6.5-3" stroke="#06193d" stroke-width="2.5" stroke-linecap="round"/></g><g class="fs-spark fs-spark--2"><path d="M124.7 15.4l7.1-3.3" stroke="#06193d" stroke-width="2.5" stroke-linecap="round"/><path d="M116.4 9.2l4.8-5.3" stroke="#06193d" stroke-width="2.5" stroke-linecap="round"/></g><path class="fs-trail" d="M30 72c14 6 30 7 46 1" stroke="#8691d8" stroke-width="2.5" stroke-linecap="round" fill="none"/><g class="fs-plane"><path d="M108 20L48 40l22 9z" fill="#292fec"/><path d="M70 49l7 19 11-15z" fill="#1416e0"/><path d="M108 20L70 49l18 4z" fill="#1416e0"/></g><g class="fs-pop"><circle cx="104" cy="62" r="13" fill="#147238" stroke="#ffffff" stroke-width="3"/><path d="M98.5 62.5l3.5 3.5 7-7.5" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g><defs><radialGradient id="tblob" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#dcddf6"/><stop offset="1" stop-color="#dcddf6" stop-opacity="0"/></radialGradient></defs></svg></div>
+      <h1 class="fs-h1">Thank you for your <em class="fs-hl">feedback!</em></h1>
+      <p class="fs-lead">We appreciate you taking the time to share your experience. Your feedback helps us improve the experience for others.</p>
+    </main>
+  </div>
+
+  <div class="foot-spacer"></div>
+  <p id="foot" class="fs-fine">Your answers help us improve — they never affect your plan or your credit score.</p>
+  <svg id="wave" class="fs-wave hidden" viewBox="0 0 390 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44C70 16 140 58 215 38 290 20 340 34 390 20V72H0Z" fill="url(#wv1)" opacity="0.45"/><path d="M0 56C80 32 160 64 240 48 310 35 355 44 390 34V72H0Z" fill="url(#wv2)"/><defs><linearGradient id="wv1" x1="0" y1="72" x2="390" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#1416e0"/><stop offset="1" stop-color="#6e13d3"/></linearGradient><linearGradient id="wv2" x1="0" y1="0" x2="390" y2="72" gradientUnits="userSpaceOnUse"><stop stop-color="#292fec"/><stop offset="1" stop-color="#6e13d3"/></linearGradient></defs></svg>
+</div>
+
+<script>
+(function () {
+  var state = { rate: 0, hasText: false, submitting: false, submitted: false, failedOnce: false };
+  var analytics = [];
+  function track(name, props) {
+    var entry = { event: name, properties: props || {}, at: new Date().toISOString() };
+    analytics.push(entry);
+    try { console.log('[posthog mock]', name, entry.properties); } catch (e) {}
+  }
+  var started = false;
+  var form = document.getElementById('formScreen');
+  var doneS = document.getElementById('doneScreen');
+  var btn = document.getElementById('submitBtn');
+  var label = document.getElementById('submitLabel');
+  var err = document.getElementById('errBox');
+  var comment = document.getElementById('comment');
+  var simulateError = /[?&]fail=1/.test(location.search);
+
+  track('feedback_survey_opened', { time_since_matching_minutes: null, original_experiment_variant: null });
+
+  var faceBtns = Array.prototype.slice.call(document.querySelectorAll('.fs-scale-btn'));
+  faceBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.rate = parseInt(b.getAttribute('data-rate'), 10);
+      faceBtns.forEach(function (o) {
+        var on = o === b;
+        o.classList.toggle('is-on', on);
+        o.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      btn.disabled = state.submitting;
+      if (!started) { started = true; track('feedback_survey_started', {}); }
+    });
+  });
+
+  comment.addEventListener('input', function () {
+    state.hasText = comment.value.trim().length > 0;
+  });
+
+  function payload() {
+    return { helpfulness_rating: state.rate || null, has_additional_feedback: !!state.hasText };
+  }
+
+  btn.addEventListener('click', function () {
+    if (state.submitting || state.submitted || !state.rate) return;
+    state.submitting = true;
+    btn.disabled = true;
+    err.classList.add('hidden');
+    label.textContent = 'Submitting…';
+    setTimeout(function () {
+      var shouldFail = simulateError && !state.failedOnce;
+      state.submitting = false;
+      if (shouldFail) {
+        state.failedOnce = true;
+        track('feedback_survey_submission_failed', payload());
+        err.classList.remove('hidden');
+        label.textContent = 'Try again';
+        btn.disabled = false;
+        return;
+      }
+      track('feedback_helpfulness_rated', { helpfulness_rating: state.rate });
+      track('feedback_survey_submitted', payload());
+      state.submitted = true;
+      try { var _all = JSON.parse(localStorage.getItem('opp_feedback') || '[]');
+        _all.push({ r: state.rate, c: comment.value.trim(), t: Date.now() });
+        localStorage.setItem('opp_feedback', JSON.stringify(_all)); } catch (e) {}
+      form.classList.add('hidden');
+      doneS.classList.remove('hidden');
+      document.getElementById('foot').classList.add('hidden');
+      document.getElementById('wave').classList.remove('hidden');
+      try { window.scrollTo(0, 0); } catch (e) {}
+    }, 600);
+  });
+})();
+</script>
+</body>
+</html>

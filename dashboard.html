@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Feedback dashboard — OnePaymentPlan</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=technor@500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+:root{--font-disp:"Technor",var(--font-sans)}
+.db-wrap{display:flex;flex-direction:column;gap:12px;width:100%;max-width:960px}
+.db-titlerow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4px;flex-wrap:wrap}
+.db-right{display:flex;align-items:center;gap:8px}
+.db-pseg{position:relative;display:flex;background:var(--track-150);border-radius:var(--radius-full);padding:4px}
+.db-pthumb{position:absolute;top:4px;left:0;height:32px;width:0;border-radius:var(--radius-full);background:var(--surface-0);box-shadow:0 1px 4px rgba(10,16,48,0.18);transition:transform 0.25s cubic-bezier(0.2,0.8,0.2,1),width 0.25s cubic-bezier(0.2,0.8,0.2,1)}
+.db-pbtn{position:relative;z-index:1;height:32px;padding:0 16px;border:none;border-radius:var(--radius-full);background:none;font:700 13px/20px var(--font-sans);color:var(--slate-600);cursor:pointer;transition:color 0.2s ease}
+.db-pbtn.is-on{color:var(--navy-900)}
+.db-pbtn:hover:not(.is-on){color:var(--slate-650)}
+.db-pbtn:focus-visible{outline:3px solid var(--brand-600);outline-offset:2px}
+.db-title{margin:0;font:600 26px/32px var(--font-disp);letter-spacing:0;color:var(--navy-900)}
+.db-sub{margin:0;font:400 14px/20px var(--font-sans);color:var(--slate-600)}
+.db-live{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:var(--radius-full);background:var(--success-50);color:var(--success-600);font:700 13px/20px var(--font-sans);white-space:nowrap}
+.db-live i{width:8px;height:8px;border-radius:50%;background:var(--success-600);animation:db-pulse 1.6s ease-in-out infinite}
+@keyframes db-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.75)}}
+.db-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.db-kpi{padding:16px;gap:4px;justify-content:flex-start}
+.db-kpi__label{margin:0;display:flex;align-items:center;gap:8px;font:700 11px/16px var(--font-sans);letter-spacing:0.08em;text-transform:uppercase;color:var(--slate-600)}
+.db-kpi__lic{width:28px;height:28px;flex:none;border-radius:8px;background:var(--brand-50);color:var(--brand-600);display:grid;place-items:center}
+.db-kpi__row{display:flex;align-items:center;gap:8px}
+.db-kpi__fig{margin:0;font:600 36px/40px var(--font-disp);letter-spacing:0;color:var(--navy-900);font-variant-numeric:tabular-nums}
+.db-kpi__hint{margin:0;font:500 13px/20px var(--font-sans);color:var(--slate-600)}
+.db-kpi__hint.up{color:var(--success-600)}
+.db-grid{display:grid;grid-template-columns:5fr 7fr;gap:12px;align-items:start}
+.db-card{padding:20px;gap:12px}
+.db-card h2{margin:0;display:flex;align-items:center;gap:8px;font:600 18px/24px var(--font-disp);color:var(--ink-900)}
+.db-card h2 svg{color:var(--brand-600);flex:none}
+.db-dist{display:flex;flex-direction:column;gap:8px}
+.db-dist__row{display:flex;align-items:center;gap:12px}
+.db-dist__row svg{flex:none;filter:none}
+.db-dist__bar{flex:1;height:12px;border-radius:var(--radius-full);background:var(--track-150);overflow:hidden}
+.db-dist__bar i{display:block;height:100%;width:0;border-radius:var(--radius-full);background:linear-gradient(90deg,var(--brand-600),var(--violet-600));transition:width 0.7s cubic-bezier(0.2,0.8,0.2,1)}
+.db-dist__n{flex:none;width:28px;text-align:right;font:600 15px/20px var(--font-disp);color:var(--slate-650);font-variant-numeric:tabular-nums}
+.db-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.db-searchwrap{position:relative;flex:1;min-width:160px}
+.db-searchwrap svg{position:absolute;left:12px;top:10px;color:var(--slate-500);pointer-events:none}
+.db-search{width:100%;height:40px;box-sizing:border-box;padding:0 16px 0 40px;border:1.5px solid var(--line-200);border-radius:var(--radius-full);font:500 14px/20px var(--font-sans);color:var(--ink-800);background:var(--surface-0);outline:none}
+.db-search:focus{border-color:var(--brand-600);box-shadow:0 0 0 3px var(--brand-50)}
+.db-chip{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 16px;border:1.5px solid var(--line-200);border-radius:var(--radius-full);background:var(--surface-0);font:700 14px/20px var(--font-sans);color:var(--slate-650);cursor:pointer;transition:border-color 0.15s ease,background 0.15s ease,color 0.15s ease}
+.db-chip:hover{border-color:var(--line-300)}
+.db-chip.is-on{border-color:var(--brand-600);background:var(--brand-600);color:#fff}
+.db-list{display:flex;flex-direction:column;gap:8px;min-height:120px}
+.db-item{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1.5px solid var(--line-200);border-radius:var(--radius-md);background:var(--surface-0);animation:db-in 0.25s ease both}
+@keyframes db-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.db-item svg{flex:none;margin-top:2px}
+.db-item__body{display:flex;flex-direction:column;gap:4px;min-width:0}
+.db-item__meta{display:flex;align-items:center;gap:8px;font:700 13px/20px var(--font-sans);color:var(--ink-900)}
+.db-item__time{font:500 12px/16px var(--font-sans);color:var(--slate-500)}
+.db-item__you{padding:0 8px;border-radius:var(--radius-full);background:var(--brand-50);color:var(--brand-600);font:700 11px/20px var(--font-sans)}
+.db-item__text{margin:0;font:400 14px/20px var(--font-sans);color:var(--slate-700);overflow-wrap:anywhere}
+.db-item__text.none{color:var(--slate-500);font-style:italic}
+.db-empty{padding:24px;text-align:center;font:500 14px/20px var(--font-sans);color:var(--slate-600)}
+.db-more{align-self:center;height:40px;padding:0 20px;border:1.5px solid var(--line-200);border-radius:var(--radius-full);background:var(--surface-0);font:700 14px/20px var(--font-sans);color:var(--brand-600);cursor:pointer}
+.db-more:hover{border-color:var(--brand-300)}
+.db-chip:focus-visible,.db-more:focus-visible,.db-search:focus-visible{outline:3px solid var(--brand-600);outline-offset:2px}
+@media (max-width:719px){.db-kpis{grid-template-columns:1fr}.db-grid{grid-template-columns:1fr}.db-kpi__fig{font-size:32px}}
+@media (min-width:720px){.page .db-wrap{align-self:center}}
+@media (prefers-reduced-motion:reduce){.db-live i,.db-item{animation:none}.db-dist__bar i,.db-pthumb{transition:none}}
+</style>
+</head>
+<body>
+<div class="page opp-page fs-page" style="gap: 16px">
+  <header class="opp-header" style="max-width: 960px; width: 100%; align-self: center">
+    <img class="opp-header__logo" src="img/logo.png" alt="OnePaymentPlan">
+  </header>
+
+  <div class="db-wrap">
+    <div class="db-titlerow">
+      <div>
+        <h1 class="db-title">Feedback dashboard</h1>
+        <p class="db-sub" id="sub">Post-call survey · last 14 days</p>
+      </div>
+      <div class="db-right"><div class="db-pseg" id="pseg" role="group" aria-label="Period"><span class="db-pthumb" id="pthumb"></span><button type="button" class="db-pbtn" data-p="7">7D</button><button type="button" class="db-pbtn is-on" data-p="14">14D</button><button type="button" class="db-pbtn" data-p="30">30D</button><button type="button" class="db-pbtn" data-p="0">All</button></div><span class="db-live"><i></i>Collecting live</span></div>
+    </div>
+
+    <div class="db-kpis">
+      <section class="opp-card db-kpi">
+        <p class="db-kpi__label"><span class="db-kpi__lic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.26L21.5 9.27l-4.75 4.63L17.8 20.5 12 17.27 6.2 20.5l1.05-6.6L2.5 9.27l6.6-1.01z"/></svg></span>Average rating</p>
+        <div class="db-kpi__row"><p class="db-kpi__fig" id="kAvg">0.0</p><span id="kAvgFace"></span></div>
+        <p class="db-kpi__hint" id="kAvgHint">—</p>
+      </section>
+      <section class="opp-card db-kpi">
+        <p class="db-kpi__label"><span class="db-kpi__lic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span>Responses</p>
+        <div class="db-kpi__row"><p class="db-kpi__fig" id="kCount">0</p></div>
+        <p class="db-kpi__hint" id="kCountHint">—</p>
+      </section>
+      <section class="opp-card db-kpi">
+        <p class="db-kpi__label"><span class="db-kpi__lic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Left a comment</p>
+        <div class="db-kpi__row"><p class="db-kpi__fig" id="kComm">0%</p></div>
+        <p class="db-kpi__hint" id="kCommHint">—</p>
+      </section>
+    </div>
+
+    <div class="db-grid">
+      <section class="opp-card db-card">
+        <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="10"/></svg>Rating distribution</h2>
+        <div class="db-dist" id="dist"></div>
+      </section>
+
+      <section class="opp-card db-card">
+        <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>Responses</h2>
+        <div class="db-controls">
+          <button type="button" class="db-chip is-on" data-f="all">All</button>
+          <button type="button" class="db-chip" data-f="5">5</button>
+          <button type="button" class="db-chip" data-f="4">4</button>
+          <button type="button" class="db-chip" data-f="3">3</button>
+          <button type="button" class="db-chip" data-f="2">2</button>
+          <button type="button" class="db-chip" data-f="1">1</button>
+          <button type="button" class="db-chip" data-f="comm">With comments</button>
+          <div class="db-searchwrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.2" y2="16.2"/></svg><input type="search" class="db-search" id="q" placeholder="Search comments…" aria-label="Search comments"></div>
+        </div>
+        <div class="db-list" id="list"></div>
+        <button type="button" class="db-more hidden" id="more">Show more</button>
+      </section>
+    </div>
+  </div>
+
+  <div class="foot-spacer"></div>
+  <p class="fs-fine">Responses you submit from this browser appear here. Nothing is sent to a server yet — backend integration pending.</p>
+</div>
+
+<script>
+var FACES = {"1": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 36 36\" aria-hidden=\"true\"><circle cx=\"18\" cy=\"18\" r=\"16\" fill=\"#ffd9cb\"/><ellipse cx=\"13.5\" cy=\"13.5\" rx=\"1.8\" ry=\"2.6\" fill=\"#b03a1e\"/><ellipse cx=\"22.5\" cy=\"13.5\" rx=\"1.8\" ry=\"2.6\" fill=\"#b03a1e\"/><path d=\"M12.5 25.5c1.6-2.7 3.6-4 5.5-4s3.9 1.3 5.5 4\" fill=\"none\" stroke=\"#b03a1e\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M10.8 10.2l4.2 1.7\" fill=\"none\" stroke=\"#b03a1e\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M25.2 10.2l-4.2 1.7\" fill=\"none\" stroke=\"#b03a1e\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>", "2": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 36 36\" aria-hidden=\"true\"><circle cx=\"18\" cy=\"18\" r=\"16\" fill=\"#ffe7cd\"/><ellipse cx=\"13.5\" cy=\"15\" rx=\"1.8\" ry=\"2.6\" fill=\"#9a5a14\"/><ellipse cx=\"22.5\" cy=\"15\" rx=\"1.8\" ry=\"2.6\" fill=\"#9a5a14\"/><path d=\"M13 24.5c1.5-1.8 3.2-2.7 5-2.7s3.5.9 5 2.7\" fill=\"none\" stroke=\"#9a5a14\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg>", "3": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 36 36\" aria-hidden=\"true\"><circle cx=\"18\" cy=\"18\" r=\"16\" fill=\"#e9edf4\"/><ellipse cx=\"13.5\" cy=\"15\" rx=\"1.8\" ry=\"2.6\" fill=\"#4c586e\"/><ellipse cx=\"22.5\" cy=\"15\" rx=\"1.8\" ry=\"2.6\" fill=\"#4c586e\"/><line x1=\"13\" y1=\"23.5\" x2=\"23\" y2=\"23.5\" stroke=\"#4c586e\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg>", "4": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 36 36\" aria-hidden=\"true\"><circle cx=\"18\" cy=\"18\" r=\"16\" fill=\"#dcf2e3\"/><ellipse cx=\"13.5\" cy=\"15\" rx=\"1.8\" ry=\"2.6\" fill=\"#1d7a43\"/><ellipse cx=\"22.5\" cy=\"15\" rx=\"1.8\" ry=\"2.6\" fill=\"#1d7a43\"/><path d=\"M13 22c1.5 1.8 3.2 2.7 5 2.7s3.5-.9 5-2.7\" fill=\"none\" stroke=\"#1d7a43\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg>", "5": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 36 36\" aria-hidden=\"true\"><circle cx=\"18\" cy=\"18\" r=\"16\" fill=\"#cdeeda\"/><ellipse cx=\"13.5\" cy=\"15\" rx=\"1.8\" ry=\"2.6\" fill=\"#116a34\"/><ellipse cx=\"22.5\" cy=\"15\" rx=\"1.8\" ry=\"2.6\" fill=\"#116a34\"/><path d=\"M11.5 21.5c.9 4.2 3.4 6.5 6.5 6.5s5.6-2.3 6.5-6.5c-4.3 1.2-8.7 1.2-13 0z\" fill=\"#116a34\" stroke=\"none\"/></svg>"};
+var MOCK = [];
+
+(function () {
+  var LABEL = {1:'Not helpful',2:'Below average',3:'Okay',4:'Helpful',5:'Very helpful'};
+  var local = [];
+  try { local = (JSON.parse(localStorage.getItem('opp_feedback') || '[]') || []).map(function (x) {
+    return { r: x.r, c: x.c || '', t: x.t, you: true };
+  }); } catch (e) {}
+  var allData = local.concat(MOCK).filter(function (x) { return x && x.r >= 1 && x.r <= 5; });
+  allData.sort(function (a, b) { return b.t - a.t; });
+
+  function face(r, s) { return FACES[String(r)].replace('width="28" height="28"', 'width="' + s + '" height="' + s + '"'); }
+  function ago(t) {
+    var m = Math.max(1, Math.round((Date.now() - t) / 60000));
+    if (m < 60) return m + ' min ago';
+    var h = Math.round(m / 60); if (h < 24) return h + ' h ago';
+    var d = Math.round(h / 24); return d === 1 ? 'yesterday' : d + ' days ago';
+  }
+  function countUp(el, to, dec, suf) {
+    var t0 = performance.now(), dur = 600;
+    function step(now) {
+      var p = Math.min(1, (now - t0) / dur); p = 1 - Math.pow(1 - p, 3);
+      el.textContent = (to * p).toFixed(dec) + (suf || '');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  var f = 'all', q = '', shown = 8, period = 14;
+  var list = document.getElementById('list'), more = document.getElementById('more');
+  var dist = document.getElementById('dist');
+
+  function base() {
+    if (!period) return allData;
+    var now = Date.now(), ms = period * 86400000;
+    return allData.filter(function (x) { return now - x.t < ms; });
+  }
+
+  function renderStats() {
+    var data = base();
+    var n = data.length;
+    var avg = n ? data.reduce(function (s, x) { return s + x.r; }, 0) / n : 0;
+    var withC = data.filter(function (x) { return x.c; }).length;
+    var wk = 7 * 24 * 60 * 60 * 1000, now = Date.now();
+    var cur = data.filter(function (x) { return now - x.t < wk; });
+    var prev = allData.filter(function (x) { return now - x.t >= wk && now - x.t < 2 * wk; });
+    var avgCur = cur.length ? cur.reduce(function (s, x) { return s + x.r; }, 0) / cur.length : 0;
+    var avgPrev = prev.length ? prev.reduce(function (s, x) { return s + x.r; }, 0) / prev.length : 0;
+    var hint = document.getElementById('kAvgHint');
+    if (n) {
+      countUp(document.getElementById('kAvg'), avg, 1);
+      document.getElementById('kAvgFace').innerHTML = face(Math.round(avg), 32);
+      var d = avgCur - avgPrev;
+      hint.textContent = (d >= 0 ? '▲ +' : '▼ ') + d.toFixed(1) + ' vs previous week';
+      hint.className = d >= 0 ? 'db-kpi__hint up' : 'db-kpi__hint';
+    } else {
+      document.getElementById('kAvg').textContent = '—';
+      document.getElementById('kAvgFace').innerHTML = '';
+      hint.textContent = 'Waiting for the first response';
+      hint.className = 'db-kpi__hint';
+    }
+    countUp(document.getElementById('kCount'), n, 0);
+    document.getElementById('kCountHint').textContent = n ? cur.length + ' this week' : 'None yet';
+    if (n) { countUp(document.getElementById('kComm'), Math.round(withC * 100 / n), 0, '%'); } else { document.getElementById('kComm').textContent = '—'; }
+    document.getElementById('kCommHint').textContent = n ? withC + ' of ' + n + ' responses' : 'None yet';
+    document.getElementById('sub').textContent = 'Post-call survey · ' + (period ? 'last ' + period + ' days' : 'all time');
+    dist.innerHTML = '';
+    var byR = {1:0,2:0,3:0,4:0,5:0};
+    data.forEach(function (x) { byR[x.r]++; });
+    var max = Math.max.apply(null, [1].concat(Object.keys(byR).map(function (k) { return byR[k]; })));
+    for (var r = 5; r >= 1; r--) (function (r) {
+      var row = document.createElement('div');
+      row.className = 'db-dist__row';
+      row.innerHTML = face(r, 28) + '<div class="db-dist__bar"><i></i></div><span class="db-dist__n">' + byR[r] + '</span>';
+      dist.appendChild(row);
+      setTimeout(function () { row.querySelector('i').style.width = Math.round(byR[r] * 100 / max) + '%'; }, 80 * (6 - r));
+    })(r);
+  }
+
+  function render() {
+    var rows = base().filter(function (x) {
+      if (f === 'comm' && !x.c) return false;
+      if (f !== 'all' && f !== 'comm' && x.r !== +f) return false;
+      if (q && x.c.toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    list.innerHTML = '';
+    rows.slice(0, shown).forEach(function (x, i) {
+      var el = document.createElement('article');
+      el.className = 'db-item';
+      el.style.animationDelay = Math.min(i * 30, 240) + 'ms';
+      el.innerHTML = face(x.r, 28) +
+        '<div class="db-item__body"><div class="db-item__meta">' + LABEL[x.r] +
+        (x.you ? '<span class="db-item__you">You</span>' : '') +
+        '<span class="db-item__time">' + ago(x.t) + '</span></div>' +
+        '<p class="db-item__text' + (x.c ? '' : ' none') + '"></p></div>';
+      el.querySelector('.db-item__text').textContent = x.c || 'No comment left';
+      list.appendChild(el);
+    });
+    if (!rows.length) list.innerHTML = allData.length
+      ? '<div class="db-empty">Nothing matches — try another filter.</div>'
+      : '<div class="db-empty">No feedback yet — responses from the survey will appear here.</div>';
+    more.classList.toggle('hidden', rows.length <= shown);
+  }
+
+  var thumb = document.getElementById('pthumb');
+  function moveThumb() {
+    var on = document.querySelector('.db-pbtn.is-on');
+    if (!on || !thumb) return;
+    thumb.style.width = on.offsetWidth + 'px';
+    thumb.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.db-pbtn')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      period = +b.getAttribute('data-p'); shown = 8;
+      document.querySelectorAll('.db-pbtn').forEach(function (o) { o.classList.toggle('is-on', o === b); });
+      moveThumb(); renderStats(); render();
+    });
+  });
+  moveThumb();
+  window.addEventListener('resize', moveThumb);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveThumb);
+  Array.prototype.slice.call(document.querySelectorAll('.db-chip')).forEach(function (ch) {
+    ch.addEventListener('click', function () {
+      f = ch.getAttribute('data-f'); shown = 8;
+      document.querySelectorAll('.db-chip').forEach(function (o) { o.classList.toggle('is-on', o === ch); });
+      render();
+    });
+    var v = ch.getAttribute('data-f');
+    if (v.length === 1 && v >= '1' && v <= '5') ch.innerHTML = face(+v, 18) + '<span>' + v + '</span>';
+  });
+  document.getElementById('q').addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); shown = 8; render(); });
+  more.addEventListener('click', function () { shown += 8; render(); });
+  renderStats(); render();
+})();
+</script>
+</body>
+</html>

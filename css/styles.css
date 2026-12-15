@@ -1,0 +1,263 @@
+/* OPP post-match feedback survey — tokens + survey-specific styles.
+   Loads after ds/opp/components/bundle.css, which reads these variables. */
+
+:root{
+  --font-sans:Satoshi,"Helvetica Neue",Arial,sans-serif;
+  --brand-600:#1416e0;--brand-700:#0e10b4;--brand-500:#292fec;--brand-300:#8691d8;--brand-50:#eef0ff;
+  --violet-600:#6e13d3;
+  --ink-900:#0d0d0d;--ink-800:#1d1d20;--navy-900:#06193d;
+  --slate-700:#263244;--slate-650:#384764;--slate-600:#55627a;--slate-500:#5b6476;
+  --line-200:#e4e4e7;--line-300:#cacacf;--track-200:#dfe1e6;--track-150:#dfe6ee;--shelf-200:#dee5ed;
+  --surface-0:#ffffff;--glow-blue:#d4e4f1;--glow-lilac:#dcddf6;
+  --success-600:#147238;--success-50:#e7f6ec;
+  --amber-700:#8a4b00;--amber-50:#fff4de;--amber-200:#f6dda6;
+  --green-50:#f2fbee;--green-900:#1c3417;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;
+  --radius-sm:6px;--radius-md:12px;--radius-lg:16px;--radius-full:999px;
+  --shadow-header:0 8px 28px rgba(20,22,224,0.08);--shadow-card:0 16px 40px rgba(20,22,224,0.10);
+}
+
+/* Richer atmosphere: a third glow low-right on top of the bundle's two */
+.fs-page{background-image:radial-gradient(72% 28% at 50% 2%,var(--glow-blue),rgba(255,255,255,0) 100%),radial-gradient(56% 34% at 4% 46%,var(--glow-lilac),rgba(255,255,255,0) 100%),radial-gradient(44% 26% at 98% 82%,var(--glow-blue),rgba(255,255,255,0) 100%)}
+
+/* One survey screen inside the step card: subtle entrance between questions */
+.fs-screen{display:flex;flex-direction:column;gap:var(--space-4);animation:fs-in 0.28s ease both}
+@keyframes fs-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fs-screen{animation:none}.opp-option,.fs-scale-btn,.fs-chip,.fs-tile,.fs-radio{transition:none}}
+
+/* Brand-to-violet progress fill on the card's top edge (OPP v2 signature) */
+.fs-edge{position:absolute;top:0;left:0;right:0;height:4px;border-radius:var(--radius-lg) var(--radius-lg) 0 0;background:var(--track-150);overflow:hidden}
+.fs-edge i{display:block;height:100%;border-radius:0 var(--radius-full) var(--radius-full) 0;background:linear-gradient(90deg,var(--brand-600),var(--violet-600));transition:width 0.4s ease}
+
+/* Step eyebrow above the card, like the status pages */
+.fs-eyebrow{margin:0;font:700 12px/16px var(--font-sans);letter-spacing:0.08em;text-transform:uppercase;color:var(--slate-600)}
+
+/* Big bold question/status headline + centered lead */
+.fs-h1{margin:0;font:700 30px/36px var(--font-sans);letter-spacing:-0.01em;color:var(--navy-900);text-align:center;text-wrap:balance}
+.fs-lead{margin:0;font:400 16px/24px var(--font-sans);color:var(--slate-650);text-align:center;text-wrap:balance}
+
+/* Key-fact pill ("A specialist will call +1 ••• ••• 4421") */
+.fs-pill{display:inline-flex;align-items:center;gap:var(--space-2);align-self:center;padding:8px 16px;border-radius:var(--radius-full);background:var(--brand-50);font:700 15px/22px var(--font-sans);color:var(--slate-650)}
+.fs-pill svg{color:var(--brand-600)}
+
+/* Icon tile + right-hand radio inside an answer option */
+.fs-tile{width:40px;height:40px;flex:none;border-radius:var(--radius-md);background:var(--brand-50);color:var(--brand-600);display:grid;place-items:center;transition:background 0.15s ease,color 0.15s ease}
+.opp-option.is-on .fs-tile{background:var(--brand-600);color:var(--surface-0)}
+.fs-radio{width:22px;height:22px;flex:none;margin-left:auto;box-sizing:border-box;border:2px solid var(--line-300);border-radius:var(--radius-full);background:var(--surface-0);transition:border-color 0.15s ease,background 0.15s ease,box-shadow 0.15s ease}
+.opp-option.is-on .fs-radio{border-color:var(--brand-600);background:var(--brand-600);box-shadow:inset 0 0 0 4px var(--surface-0)}
+.opp-option{transition:border-color 0.15s ease,background 0.15s ease,box-shadow 0.15s ease}
+.opp-option.is-on{box-shadow:0 8px 20px rgba(20,22,224,0.10)}
+
+/* 1–5 mood scale with expressive faces */
+.fs-scale{display:flex;gap:var(--space-2)}
+.fs-scale-btn{flex:1;height:64px;padding:0;display:grid;place-items:center;border:1.5px solid var(--line-200);border-radius:var(--radius-md);background:var(--surface-0);cursor:pointer;transition:border-color 0.15s ease,background 0.15s ease,transform 0.15s ease,box-shadow 0.15s ease}
+.fs-scale-btn svg{filter:grayscale(0.7);opacity:0.75;transition:filter 0.15s ease,opacity 0.15s ease,transform 0.15s ease}
+.fs-scale-btn:hover{border-color:var(--line-300);transform:translateY(-2px)}
+.fs-scale-btn:hover svg{filter:none;opacity:1}
+.fs-scale-btn.is-on{border-color:var(--brand-600);background:var(--brand-50);box-shadow:0 8px 20px rgba(20,22,224,0.18);transform:translateY(-2px)}
+.fs-scale-btn.is-on svg{filter:none;opacity:1;transform:scale(1.15)}
+.fs-scale-cap{display:flex;justify-content:space-between;font:500 13px/20px var(--font-sans);color:var(--slate-600)}
+
+/* "What could be better" — 2-column tile grid */
+.fs-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:var(--space-2);align-self:stretch}
+.fs-gtile{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);box-sizing:border-box;padding:var(--space-3);border:1.5px solid var(--line-200);border-radius:var(--radius-md);background:var(--surface-0);font:500 14px/20px var(--font-sans);color:var(--ink-800);text-align:left;cursor:pointer;transition:border-color 0.15s ease,background 0.15s ease,box-shadow 0.15s ease}
+.fs-gtile:hover{border-color:var(--line-300)}
+.fs-gtile .fs-gtile__ic{width:32px;height:32px;flex:none;border-radius:8px;background:var(--brand-50);color:var(--brand-600);display:grid;place-items:center;transition:background 0.15s ease,color 0.15s ease}
+.fs-gtile.is-on{border-color:var(--brand-600);background:var(--brand-50);box-shadow:0 8px 20px rgba(20,22,224,0.10)}
+.fs-gtile.is-on .fs-gtile__ic{background:var(--brand-600);color:var(--surface-0)}
+.fs-gtile--wide{grid-column:1 / -1;flex-direction:row;align-items:center}
+.fs-gtile:focus-visible{outline:3px solid var(--brand-600);outline-offset:3px}
+
+/* Multi-select pill chips */
+.fs-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);justify-content:center}
+.fs-chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;padding:8px var(--space-4);border:1.5px solid var(--line-200);border-radius:var(--radius-full);background:var(--surface-0);font:500 14px/20px var(--font-sans);color:var(--ink-800);cursor:pointer;transition:border-color 0.15s ease,background 0.15s ease,color 0.15s ease}
+.fs-chip:hover{border-color:var(--line-300)}
+.fs-chip.is-on{border-color:var(--brand-600);background:var(--brand-50);color:var(--brand-600)}
+
+/* Free-text comment */
+.fs-textarea{width:100%;min-height:96px;box-sizing:border-box;padding:var(--space-3) var(--space-4);border:1.5px solid var(--line-200);border-radius:var(--radius-md);font:500 16px/24px var(--font-sans);color:var(--ink-800);background:var(--surface-0);outline:none;resize:none}
+.fs-textarea::placeholder{color:var(--slate-500)}
+.fs-textarea:focus{border-color:var(--brand-600);box-shadow:0 0 0 3px var(--brand-50)}
+
+/* Thank-you hero illustration */
+.fs-hero{display:flex;justify-content:center}
+.fs-hero svg{overflow:visible}
+
+/* Paper-plane hero animation: short, snappy round swoosh into place */
+.fs-plane{transform-box:fill-box;transform-origin:center;animation:fs-fly-in 0.38s both,fs-float 2s ease-in-out 0.45s infinite;animation-timing-function:linear,ease-in-out}
+@keyframes fs-fly-in{
+  0%{opacity:0;transform:translate(-36px,-2px) rotate(28deg) scale(0.88)}
+  15%{opacity:1;transform:translate(-30px,5px) rotate(24deg) scale(0.9)}
+  40%{transform:translate(-19px,13px) rotate(6deg) scale(0.95)}
+  60%{transform:translate(-10px,12px) rotate(-14deg) scale(0.99)}
+  80%{transform:translate(-2px,2px) rotate(-16deg) scale(1.07)}
+  92%{transform:translate(2px,-3px) rotate(-4deg) scale(1.06)}
+  100%{transform:translate(0,0) rotate(0deg) scale(1)}
+}
+@keyframes fs-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+.fs-trail{stroke-dasharray:1 8;opacity:0;animation:fs-trail-show 0.15s ease 0.2s both,fs-trail-run 0.9s linear 0.2s infinite}
+@keyframes fs-trail-show{from{opacity:0}to{opacity:1}}
+@keyframes fs-trail-run{to{stroke-dashoffset:-27}}
+.fs-pop{transform-box:fill-box;transform-origin:center;animation:fs-pop-in 0.35s cubic-bezier(0.3,2.2,0.4,1) 0.42s both}
+@keyframes fs-pop-in{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.fs-spark{transform-box:fill-box;transform-origin:center;opacity:0;animation:fs-spark-in 0.2s ease 0.4s both,fs-twinkle 2s ease-in-out 0.7s infinite}
+.fs-spark--2{animation-delay:0.52s,1s}
+@keyframes fs-spark-in{from{opacity:0;transform:scale(0.4)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.fs-plane,.fs-trail,.fs-pop,.fs-spark{animation:none}}
+@keyframes fs-twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.3;transform:scale(0.7)}}
+
+/* Marker highlight inside the headline */
+.fs-hl{font-style:normal;box-shadow:inset 0 -0.3em 0 var(--glow-lilac)}
+
+/* Big "next contact attempt" banner */
+.fs-banner{display:flex;align-items:center;gap:var(--space-4);align-self:stretch;box-sizing:border-box;padding:var(--space-4) 20px;border-radius:var(--radius-lg);background:linear-gradient(135deg,#eef0ff,#e3dcf9);text-align:left}
+.fs-banner svg{color:var(--brand-600);flex:none}
+.fs-banner__label{margin:0;font:700 11px/16px var(--font-sans);letter-spacing:0.08em;text-transform:uppercase;color:var(--slate-650)}
+.fs-banner__value{margin:0;font:700 22px/28px var(--font-sans);color:var(--brand-600)}
+
+/* Left-aligned section header on the status screen */
+.fs-sect{margin:0;align-self:stretch;text-align:left;font:700 18px/24px var(--font-sans);color:var(--ink-900)}
+
+/* Outlined icon tile variant */
+.fs-tile--line{background:var(--surface-0);border:1.5px solid #dcddf6;box-sizing:border-box}
+
+/* Soft lilac note row (shield) */
+.fs-note{align-self:stretch;display:flex;gap:var(--space-3);align-items:flex-start;box-sizing:border-box;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:#f1effb;text-align:left}
+.fs-note svg{color:var(--brand-600);flex:none;margin-top:2px}
+
+/* Gradient wave pinned to the bottom of the screen */
+.fs-wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:72px;pointer-events:none;z-index:-1}
+
+/* Horizontal step tracker (Profile analyzed → Offer prepared → Specialist call) */
+.fs-track{display:flex;align-self:stretch}
+.fs-track__step{flex:1;display:flex;flex-direction:column;align-items:center;gap:var(--space-2);position:relative;padding:0 4px}
+.fs-track__step::before{content:"";position:absolute;top:23px;right:50%;width:100%;height:2px;background:var(--line-200)}
+.fs-track__step:first-child::before{display:none}
+.fs-track__dot{width:48px;height:48px;box-sizing:border-box;border-radius:var(--radius-full);display:grid;place-items:center;background:var(--surface-0);border:2px solid var(--line-300);color:var(--slate-600);position:relative;z-index:1}
+.fs-track__title{margin:0;font:700 14px/20px var(--font-sans);color:var(--ink-900);text-align:center}
+.fs-track__status{margin:0;font:700 11px/16px var(--font-sans);letter-spacing:0.06em;text-transform:uppercase;color:var(--slate-600);text-align:center}
+.fs-track__step.is-done .fs-track__dot{background:var(--success-600);border-color:var(--success-600);color:var(--surface-0)}
+.fs-track__step.is-done .fs-track__status{color:var(--success-600)}
+.fs-track__step.is-next .fs-track__dot{border:2px dashed var(--brand-600);color:var(--brand-600)}
+.fs-track__step.is-next .fs-track__status{color:var(--brand-600)}
+
+/* "Why not right now?" callout — gentle amber, never red */
+.fs-why{align-self:stretch;display:flex;flex-direction:column;gap:4px;box-sizing:border-box;padding:12px 16px;background:var(--amber-50);border:1.5px solid var(--amber-200);border-radius:var(--radius-md);text-align:left}
+.fs-why__title{margin:0;font:700 14px/20px var(--font-sans);color:var(--amber-700);letter-spacing:0.02em;text-transform:uppercase;font-size:12px;line-height:16px}
+.fs-why__body{margin:0;font:500 14px/20px var(--font-sans);color:var(--amber-700)}
+
+/* "What to expect" rows with icon tiles */
+.fs-rows{display:flex;flex-direction:column;gap:var(--space-3);align-self:stretch;text-align:left}
+.fs-row{display:flex;gap:var(--space-3);align-items:flex-start}
+.fs-row__title{margin:0;font:700 15px/22px var(--font-sans);color:var(--ink-900)}
+.fs-row__sub{margin:0;font:400 14px/20px var(--font-sans);color:var(--slate-600)}
+
+/* Fine print under the card */
+.fs-fine{margin:0;text-align:center;font:400 13px/20px var(--font-sans);color:var(--slate-600)}
+
+.fs-scale-btn:focus-visible,.fs-chip:focus-visible,.fs-textarea:focus-visible{outline:3px solid var(--brand-600);outline-offset:3px}
+
+/* OnePaymentPlan component styles. Built only from tokens.css variables. */
+.opp-page{font-family:var(--font-sans);color:var(--ink-800);background:var(--surface-0);background-image:radial-gradient(60% 22% at 50% 7%,var(--glow-blue),rgba(255,255,255,0) 100%),radial-gradient(55% 30% at 8% 42%,var(--glow-lilac),rgba(255,255,255,0) 100%);-webkit-font-smoothing:antialiased}
+
+/* Header */
+.opp-header{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);height:64px;box-sizing:border-box;padding:0 12px 0 20px;background:var(--surface-0);border-radius:var(--radius-full);box-shadow:var(--shadow-header)}
+.opp-header__logo{height:28px;width:auto;display:block}
+.opp-callbtn{width:40px;height:40px;flex:none;border:none;border-radius:var(--radius-full);background:var(--brand-600);color:var(--surface-0);display:grid;place-items:center;cursor:pointer;padding:0}
+.opp-callbtn:hover{background:var(--brand-700)}
+.opp-callbtn:focus-visible,.opp-btn:focus-visible,.opp-back:focus-visible,.opp-option:focus-visible{outline:3px solid var(--brand-600);outline-offset:3px}
+
+/* Step card with gradient underline */
+.opp-card{position:relative;isolation:isolate;background:var(--surface-0);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-4)}
+.opp-card--underline{margin-bottom:10px}
+.opp-card--underline::after{content:"";position:absolute;z-index:-2;left:0;right:0;bottom:-10px;height:40px;border-radius:0 0 var(--radius-lg) var(--radius-lg);background:linear-gradient(90deg,var(--brand-600),var(--violet-600))}
+.opp-card--underline::before{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;bottom:0;border-radius:var(--radius-lg);background:var(--surface-0)}
+
+/* Segmented progress */
+.opp-progress{display:flex;justify-content:center;gap:4px}
+.opp-progress__seg{width:30px;height:5px;border-radius:var(--radius-full);background:var(--track-200)}
+.opp-progress__seg.is-done{background:var(--brand-600)}
+
+/* Back link */
+.opp-back{display:inline-flex;align-items:center;gap:var(--space-2);align-self:flex-start;background:none;border:none;padding:4px 0;font:500 16px/24px var(--font-sans);color:var(--brand-600);cursor:pointer;text-decoration:none}
+
+/* Type helpers */
+.opp-h1{margin:0;font:500 28px/34px var(--font-sans);letter-spacing:-0.01em;color:var(--ink-900);text-wrap:balance}
+.opp-h2{margin:0;font:700 22px/28px var(--font-sans);color:var(--ink-900)}
+.opp-h3{margin:0;font:700 18px/24px var(--font-sans);color:var(--ink-900)}
+.opp-help{margin:0;font:400 15px/22px var(--font-sans);color:var(--slate-700)}
+.opp-fine{margin:0;font:400 12px/16px var(--font-sans);color:var(--slate-500)}
+.opp-figure{font:900 48px/52px var(--font-sans);letter-spacing:-0.02em;color:var(--ink-900);font-variant-numeric:tabular-nums}
+
+/* Options: checkbox (multi) and radio (single) */
+.opp-options{display:flex;flex-direction:column;gap:var(--space-3)}
+.opp-option{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:52px;box-sizing:border-box;padding:12px var(--space-4);background:var(--surface-0);border:1.5px solid var(--line-200);border-radius:var(--radius-md);font:500 16px/24px var(--font-sans);color:var(--ink-800);text-align:left;cursor:pointer}
+.opp-option:hover{border-color:var(--line-300)}
+.opp-option__box{width:20px;height:20px;flex:none;box-sizing:border-box;border:1.5px solid var(--line-300);border-radius:var(--radius-sm);background:var(--surface-0);display:grid;place-items:center;color:var(--surface-0)}
+.opp-option--radio .opp-option__box{border-radius:var(--radius-full)}
+.opp-option__box svg{opacity:0}
+.opp-option.is-on{border-color:var(--brand-600);background:var(--brand-50)}
+.opp-option.is-on .opp-option__box{border-color:var(--brand-600);background:var(--brand-600)}
+.opp-option.is-on .opp-option__box svg{opacity:1}
+.opp-option__sub{display:block;font:400 14px/20px var(--font-sans);color:var(--slate-700)}
+
+/* Buttons */
+.opp-btn{display:flex;align-items:center;justify-content:center;gap:var(--space-2);width:100%;height:56px;box-sizing:border-box;padding:0 var(--space-5);border-radius:var(--radius-full);font:700 18px/24px var(--font-sans);cursor:pointer;text-decoration:none;border:none}
+.opp-btn--primary{background:var(--brand-600);color:var(--surface-0)}
+.opp-btn--primary:hover{background:var(--brand-700)}
+.opp-btn--primary:disabled{background:var(--track-200);color:var(--slate-500);cursor:not-allowed}
+.opp-btn--secondary{background:var(--surface-0);color:var(--ink-900);border:2px solid var(--ink-900)}
+.opp-btn--ghost{background:none;color:var(--brand-600);height:48px;font-size:16px}
+
+/* Trust row */
+.opp-trust{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--space-5);font:500 14px/20px var(--font-sans);color:var(--slate-700)}
+.opp-trust span{display:inline-flex;align-items:center;gap:var(--space-2)}
+
+/* Status chips */
+.opp-chip{display:inline-flex;align-items:center;gap:var(--space-2);padding:6px 14px 6px 8px;border-radius:var(--radius-full);font:700 14px/20px var(--font-sans)}
+.opp-chip--success{background:var(--success-50);color:var(--success-600)}
+.opp-chip--amber{background:var(--amber-50);color:var(--amber-700)}
+.opp-chip--neutral{background:var(--brand-50);color:var(--slate-700)}
+.opp-chip__dot{width:22px;height:22px;border-radius:var(--radius-full);display:grid;place-items:center}
+.opp-chip--success .opp-chip__dot{background:var(--success-600);color:var(--surface-0)}
+.opp-chip--amber .opp-chip__dot{background:var(--amber-700);color:var(--amber-50)}
+.opp-chip--neutral .opp-chip__dot{background:var(--slate-700);color:var(--surface-0)}
+
+/* Text input */
+.opp-field{display:flex;flex-direction:column;gap:6px;font:500 14px/20px var(--font-sans);color:var(--slate-700)}
+.opp-input{height:52px;box-sizing:border-box;padding:0 var(--space-4);border:1.5px solid var(--line-200);border-radius:var(--radius-md);font:500 16px/24px var(--font-sans);color:var(--ink-800);background:var(--surface-0);outline:none}
+.opp-input:focus{border-color:var(--brand-600);box-shadow:0 0 0 3px var(--brand-50)}
+
+/* --- standalone page shell --- */
+*{-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.page{position:relative;min-height:100vh;box-sizing:border-box;padding:16px;display:flex;flex-direction:column;gap:16px}
+body{overflow-x:hidden}
+.shellwrap{display:flex;flex-direction:column;gap:12px;width:100%}
+.opp-header{width:100%;box-sizing:border-box}
+.foot-spacer{flex-grow:1}
+.opp-callpill{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:var(--radius-full);background:var(--brand-600);color:var(--surface-0);font:700 14px/20px var(--font-sans);text-decoration:none;white-space:nowrap}
+.opp-callpill:hover{background:var(--brand-700);color:var(--surface-0)}
+.opp-callpill:focus-visible{outline:3px solid var(--brand-600);outline-offset:3px}
+@media (min-width: 720px){
+  .page{padding:16px 24px 24px;gap:48px;align-items:center}
+  .opp-header{max-width:1488px;height:80px;padding:0 20px}
+  .opp-callpill{height:48px;padding:0 24px;font-size:16px;line-height:24px}
+  .shellwrap{max-width:792px}
+  .shellwrap .opp-card{padding:40px !important;gap:32px !important}
+  .shellwrap .fs-screen{gap:32px}
+  .shellwrap .fs-textarea{min-height:168px !important}
+  .shellwrap .fs-scale-btn{height:80px}
+}
+@media (min-width: 720px) and (max-height: 839px){
+  .page{padding:16px 24px 16px;gap:24px}
+  .shellwrap .opp-card{padding:32px !important;gap:20px !important}
+  .shellwrap .fs-screen{gap:20px}
+  .shellwrap .fs-textarea{min-height:96px !important}
+  .shellwrap .fs-scale-btn{height:64px}
+  .fs-h1{font-size:26px;line-height:32px}
+}
+.hidden{display:none !important}
+button{font-family:var(--font-sans)}
+a{color:#1416e0}a:hover{color:#0e10b4}
